@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · المعادلات الأسية واللوغاريتمية</title>
+<meta name="description" content="حل المعادلات الأسية بأخذ اللوغاريتم، واللوغاريتمية بالرفع للأساس، مع التعويض للتأكد من الحل.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:840px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:650px; color:var(--dim); font-size:14.5px; }
+  main { max-width:840px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.85);
+    border:1px solid var(--line); border-radius:14px; padding:9px 12px; width:95px;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:840px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:72px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الأسية واللوغاريتمية</span></h1>
+  <p class="sub">المعادلة الأسية بتتحل بأخذ لوغاريتم الطرفين، واللوغاريتمية بالرفع للأساس. الصفحة بتحسب الحل وبتعوّضه تاني للتأكد.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. معادلة أسية</h2>
+    <p class="hint"><span class="ltr">a^(kx + c) = b</span>، ولو <span class="ltr">k = 1</span> و<span class="ltr">c = 0</span> تبقى <span class="ltr">a^x = b</span>.</p>
+    <div class="row">
+      <span class="field"><label for="a1">الأساس a</label><input type="number" id="a1" value="2" step="1"></span>
+      <span class="field"><label for="k1">k</label><input type="number" id="k1" value="1" step="1"></span>
+      <span class="field"><label for="c1">c</label><input type="number" id="c1" value="0" step="1"></span>
+      <span class="field"><label for="b1">الطرف b</label><input type="number" id="b1" value="8" step="1"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">الحل x</div><div class="v" id="x1Out">-</div></div>
+      <div class="cell"><div class="k">قوة الأساس</div><div class="v" id="p1Out">-</div></div>
+      <div class="cell"><div class="k">التعويض</div><div class="v" id="chk1Out">-</div></div>
+      <div class="cell"><div class="k">الفرق</div><div class="v" id="gap1Out">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. معادلة لوغاريتمية</h2>
+    <p class="hint"><span class="ltr">log_a(kx + c) = b</span>، والحل لازم يخلي الداخل أكبر من صفر.</p>
+    <div class="row">
+      <span class="field"><label for="a2">الأساس a</label><input type="number" id="a2" value="10" step="1"></span>
+      <span class="field"><label for="k2">k</label><input type="number" id="k2" value="3" step="1"></span>
+      <span class="field"><label for="c2">c</label><input type="number" id="c2" value="-2" step="1"></span>
+      <span class="field"><label for="b2">الطرف b</label><input type="number" id="b2" value="1" step="1"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">الحل x</div><div class="v" id="x2Out">-</div></div>
+      <div class="cell"><div class="k">الداخل في اللوغاريتم</div><div class="v" id="argOut">-</div></div>
+      <div class="cell"><div class="k">التعويض</div><div class="v" id="chk2Out">-</div></div>
+      <div class="cell"><div class="k">الفرق</div><div class="v" id="gap2Out">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var a1 = document.getElementById('a1'), k1 = document.getElementById('k1');
+  var c1 = document.getElementById('c1'), b1 = document.getElementById('b1');
+  var x1Out = document.getElementById('x1Out'), p1Out = document.getElementById('p1Out');
+  var chk1Out = document.getElementById('chk1Out'), gap1Out = document.getElementById('gap1Out');
+  var note1 = document.getElementById('note1');
+  var a2 = document.getElementById('a2'), k2 = document.getElementById('k2');
+  var c2 = document.getElementById('c2'), b2 = document.getElementById('b2');
+  var x2Out = document.getElementById('x2Out'), argOut = document.getElementById('argOut');
+  var chk2Out = document.getElementById('chk2Out'), gap2Out = document.getElementById('gap2Out');
+  var note2 = document.getElementById('note2');
+
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (v !== 0 && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-4)) return v.toExponential(4);
+    return String(Number(v.toPrecision(6)));
+  }
+
+  function showExponential() {
+    try {
+      var k = Number(k1.value);
+      var c = Number(c1.value);
+      var r = Math.abs(k) < 1e-12 && Math.abs(c) < 1e-12
+        ? ExpLog.solveExponential({ base: Number(a1.value), rhs: Number(b1.value) })
+        : ExpLog.solveExponentialShifted({ base: Number(a1.value), k: k, c: c, rhs: Number(b1.value) });
+      x1Out.innerHTML = '<b>' + fmt(r.x) + '</b>';
+      p1Out.textContent = r.power === undefined ? '—' : fmt(r.power);
+      chk1Out.textContent = fmt(r.check);
+      gap1Out.textContent = fmt(r.gap);
+      note1.textContent = 'الحل ' + fmt(r.x) + '، ولو عوضنا رجعنا لـ ' + fmt(r.check) + '.';
+      note1.className = 'msg good';
+    } catch (err) {
+      x1Out.textContent = p1Out.textContent = chk1Out.textContent = gap1Out.textContent = '-';
+      note1.textContent = err.message;
+      note1.className = 'msg bad';
+    }
+  }
+
+  function showLog() {
+    try {
+      var k = Number(k2.value);
+      var c = Number(c2.value);
+      var r = Math.abs(k) < 1e-12 && Math.abs(c) < 1e-12
+        ? ExpLog.solveLog({ base: Number(a2.value), rhs: Number(b2.value) })
+        : ExpLog.solveLogShifted({ base: Number(a2.value), k: k, c: c, rhs: Number(b2.value) });
+      x2Out.innerHTML = '<b>' + fmt(r.x) + '</b>';
+      argOut.textContent = r.argument === undefined ? '—' : fmt(r.argument);
+      chk2Out.textContent = fmt(r.check);
+      gap2Out.textContent = fmt(r.gap);
+      note2.textContent = 'الحل ' + fmt(r.x) + '، والتعويض بيرجع ' + fmt(r.check) + '.';
+      note2.className = 'msg good';
+    } catch (err) {
+      x2Out.textContent = argOut.textContent = chk2Out.textContent = gap2Out.textContent = '-';
+      note2.textContent = err.message;
+      note2.className = 'msg bad';
+    }
+  }
+
+  [a1, k1, c1, b1].forEach(function (el) { el.addEventListener('input', showExponential); });
+  [a2, k2, c2, b2].forEach(function (el) { el.addEventListener('input', showLog); });
+
+  showExponential();
+  showLog();
+})();
+</script>
+</body>
+</html>
