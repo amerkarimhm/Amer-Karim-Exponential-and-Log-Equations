@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-exponential-and-log-equations",
+  "version": "1.0.0",
+  "description": "Exponential and logarithmic equations solved by logs and by exponentiating, with the answer put back in to check - an Arabic maths study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["maths", "logarithms", "exponential equations", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
